@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/punksol/go-final-project/pkg/api"
 	"github.com/punksol/go-final-project/pkg/db"
 )
 
@@ -21,6 +22,7 @@ func main() {
 	r := chi.NewRouter()
 
 	r.Handle("/*", http.FileServer(http.Dir(webDir)))
+	api.Init(r)
 
 	dbPath := os.Getenv("TODO_DBFILE")
 	if dbPath == "" {
